@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import OwlCarousel from "react-owl-carousel";
+import Skeleton from "../UI/Skeleton";
 
 const HotCollections = () => {
   const [hotCollections, setHotCollections] = useState([]);
@@ -37,34 +38,14 @@ const HotCollections = () => {
                 >
                   <div className="nft_coll">
                     <div className="nft_wrap">
-                      <div
-                        className="skeleton-box"
-                        style={{ width: "100%", height: "200px" }}
-                      ></div>
+                      <Skeleton width="100%" height="200px" />
                     </div>
                     <div className="nft_coll_pp">
-                      <div
-                        className="skeleton-box"
-                        style={{
-                          width: "60px",
-                          height: "60px",
-                          borderRadius: "50%",
-                        }}
-                      ></div>
+                      <Skeleton width="60px" height="60px" borderRadius="50%" />
                     </div>
                     <div className="nft_coll_info">
-                      <div
-                        className="skeleton-box"
-                        style={{
-                          width: "80%",
-                          height: "20px",
-                          marginBottom: "10px",
-                        }}
-                      ></div>
-                      <div
-                        className="skeleton-box"
-                        style={{ width: "40%", height: "15px" }}
-                      ></div>
+                      <Skeleton width="80%" height="20px" />
+                      <Skeleton width="40%" height="15px" />
                     </div>
                   </div>
                 </div>
@@ -97,7 +78,7 @@ const HotCollections = () => {
                       </Link>
                     </div>
                     <div className="nft_coll_pp">
-                      <Link to="/author">
+                      <Link to={`/author/${item.authorId}`}>
                         <img
                           className="lazy pp-coll"
                           src={item.authorImage}
